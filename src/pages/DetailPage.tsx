@@ -223,7 +223,7 @@ export function DetailPage() {
   if (conformita?.gdpr) complianceItems.push('GDPR');
 
   return (
-    <Layout>
+    <Layout seo={{ title: name, description: desc?.shortDescription }}>
       {/* ── scoped styles ──────────────────────────────────────────────── */}
 
       <main className="container swdetail" style={{ marginTop: '2.5rem', marginBottom: '6rem' }} data-testid="catalogue-container">
