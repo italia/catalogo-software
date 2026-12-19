@@ -155,8 +155,8 @@ export function DetailPage() {
   const repoUrl = detail.publiccode.url;
 
   // logo is the first item; screenshots (index 0+) go into the carousel
-  const logoRaw = detail.publiccode.logo ?? fallback;
-  let logo = resolveUrl(logoRaw, repoUrl);
+  const logoRaw = detail.publiccode.logo;
+  let logo = logoRaw ? resolveUrl(logoRaw, repoUrl) : fallback;
   if (/github/.test(logo) && /\.svg$/.test(logo)) logo += '?sanitize=true';
 
   const allScreenshots = (desc?.screenshots ?? []).map((s) => resolveUrl(s, repoUrl));
