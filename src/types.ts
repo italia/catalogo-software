@@ -1,6 +1,10 @@
+import type { SOFTWARE_OPEN, SOFTWARE_REUSE } from './utils/constants';
+
+export type SoftwareCategory = typeof SOFTWARE_OPEN | typeof SOFTWARE_REUSE;
+
 export interface CatalogueItem {
   id: string;
-  category: string;
+  category: SoftwareCategory;
   description: string;
   icon: string;
   logo: string;

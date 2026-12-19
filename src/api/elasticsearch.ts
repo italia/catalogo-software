@@ -1,4 +1,4 @@
-import type { SearchFilters, CatalogueItem, SoftwareDetail } from '../types';
+import type { SearchFilters, CatalogueItem, SoftwareCategory, SoftwareDetail } from '../types';
 import {
   ALL_CATALOGUE,
   SOFTWARE_OPEN,
@@ -223,7 +223,7 @@ function cropString(value: unknown): string {
   return value.length >= 100 ? value.substring(0, 100) + '...' : value;
 }
 
-function getSoftwareCategory(source: Record<string, unknown>): string {
+function getSoftwareCategory(source: Record<string, unknown>): SoftwareCategory {
   const pc = source.publiccode as Record<string, unknown> | undefined;
   const ipaCode =
     (pc?.organisation as Record<string, unknown>)?.uri ||
