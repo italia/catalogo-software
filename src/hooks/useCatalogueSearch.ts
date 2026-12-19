@@ -50,7 +50,7 @@ function readFiltersFromParams(params: URLSearchParams) {
 export function writeFiltersToParams(
   searchValue: string,
   type: string,
-  sortBy: string,
+  sortBy: string | null,
   page: number,
   filters: SearchFilters
 ) {
@@ -62,7 +62,7 @@ export function writeFiltersToParams(
   if (filters.pnrrTargets !== 'Tutti') p.set('pnrr_target', filters.pnrrTargets);
   if (filters.pnrrMeasures !== 'Tutte') p.set('pnrr_measure', filters.pnrrMeasures);
   p.set('type', type);
-  p.set('sort_by', sortBy);
+  if (sortBy) p.set('sort_by', sortBy);
   if (searchValue) p.set('search_value', searchValue);
   p.set('page', String(page));
   return p;
@@ -114,7 +114,8 @@ export function useCatalogueSearch() {
       const next = {
         searchValue: updates.searchValue ?? searchValue,
         type: updates.type ?? type,
-        sortBy: updates.sortBy ?? sortBy,
+        // Keep only an order chosen by the user, the default depends on the search
+        sortBy: updates.sortBy ?? searchParams.get('sort_by'),
         page: updates.page ?? 0,
         filters: updates.filters ?? filters,
       };
@@ -122,7 +123,7 @@ export function useCatalogueSearch() {
         replace: true,
       });
     },
-    [searchValue, type, sortBy, filters, setSearchParams]
+    [searchValue, type, filters, searchParams, setSearchParams]
   );
 
   const fetchMore = useCallback(() => {
