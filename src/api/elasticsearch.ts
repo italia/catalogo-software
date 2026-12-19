@@ -92,10 +92,10 @@ function buildSort(sortBy: string) {
                 doc['publiccode.description.${LANG}.localisedName.keyword'].size() != 0
                 && !doc['publiccode.description.${LANG}.localisedName.keyword'].empty
                ) {
-              return doc['publiccode.description.${LANG}.localisedName.keyword'].value
+              return doc['publiccode.description.${LANG}.localisedName.keyword'].value.toLowerCase()
             }
             else {
-              return doc['publiccode.name.keyword'].value
+              return doc['publiccode.name.keyword'].value.toLowerCase()
             }
           `,
         },
