@@ -8,6 +8,7 @@ import { Spinner } from '../components/Spinner';
 import { ImageWithPlaceholder } from '../components/ImageWithPlaceholder';
 import Markdown from 'react-markdown';
 import { labels, developmentStatusLabels, categoryLabels, scopeLabels } from '../utils/i18n';
+import { resolveUrl } from '../utils/resolveUrl';
 import Layout from '../components/layout';
 
 // ─── helpers ────────────────────────────────────────────────────────────────
@@ -23,22 +24,6 @@ function getDescription(detail: SoftwareDetail) {
   if (descs['en']) return descs['en'];
   if (descs['it']) return descs['it'];
   return descs[keys[0]] ?? null;
-}
-
-function resolveUrl(url: string, repoUrl?: string): string {
-  if (!url || /^https?:\/\//.test(url)) return url;
-  if (!repoUrl) return url;
-  try {
-    const repo = new URL(repoUrl);
-    const hostname = repo.hostname;
-    if (hostname === 'github.com')
-      return `https://raw.githubusercontent.com${repo.pathname}/HEAD/${url}`;
-    if (hostname === 'bitbucket.org')
-      return `https://bitbucket.org${repo.pathname}/raw/HEAD/${url}`;
-    return `${repo.protocol}//${hostname}${repo.pathname}/-/raw/HEAD/${url}`;
-  } catch {
-    return url;
-  }
 }
 
 function isReuse(detail: SoftwareDetail): boolean {
@@ -170,8 +155,8 @@ export function DetailPage() {
   const repoUrl = detail.publiccode.url;
 
   // logo is the first item; screenshots (index 0+) go into the carousel
-  const logoRaw = detail.publiccode.logo ?? fallback;
-  let logo = resolveUrl(logoRaw, repoUrl);
+  const logoRaw = detail.publiccode.logo;
+  let logo = logoRaw ? resolveUrl(logoRaw, repoUrl) : fallback;
   if (/github/.test(logo) && /\.svg$/.test(logo)) logo += '?sanitize=true';
 
   const allScreenshots = (desc?.screenshots ?? []).map((s) => resolveUrl(s, repoUrl));
