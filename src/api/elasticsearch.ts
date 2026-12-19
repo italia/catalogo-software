@@ -9,6 +9,7 @@ import {
   LANG,
   ES_INDEX,
 } from '../utils/constants';
+import { resolveUrl } from '../utils/resolveUrl';
 import { mockResponse } from './mockData';
 
 const ES_URL = import.meta.env.VITE_ELASTICSEARCH_URL as string;
@@ -248,7 +249,8 @@ function mapHitToItem(hit: { _id: string; _source: Record<string, unknown> }): C
       ? '/assets/images/cover_softwareriuso.png'
       : '/assets/images/cover_software_opensource.png';
 
-  let logo = (desc?.screenshots as string[])?.[0] ?? (pc?.logo as string) ?? fallback;
+  const image = (desc?.screenshots as string[])?.[0] ?? (pc?.logo as string);
+  let logo = image ? resolveUrl(image, pc?.url as string) : fallback;
   if (/github/.test(logo) && /\.svg$/.test(logo)) {
     logo += '?sanitize=true';
   }
