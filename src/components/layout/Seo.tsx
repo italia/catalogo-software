@@ -5,7 +5,7 @@ type LinkTag = { rel: string; href: string };
 
 export default function () {
   const title = "Catalogo software open source | Developers Italia"
-  const url = "https://catalogo-sofwtare.developers.italia.it"
+  const url = "https://catalogo-software.developers.italia.it"
   const description = "Esplora il catalogo del software open source e a riuso della pubblica amministrazione Italiana. ";
   const iconPath = "/assets/icons/logo-it.png";
 
