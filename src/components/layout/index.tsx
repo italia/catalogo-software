@@ -1,16 +1,16 @@
 import Banner from "./Banner";
 import Footer from "./Footer";
 import Header from "./Header";
-import Seo from "./Seo";
+import Seo, { type SeoProps } from "./Seo";
 
-export default function Layout(props: React.PropsWithChildren) {
+export default function Layout({ children, seo }: React.PropsWithChildren<{ seo?: SeoProps }>) {
 
   return (
     <>
-      <Seo />
+      <Seo {...seo} />
       <Banner />
       <Header />
-      {props?.children}
+      {children}
       <Footer />
     </>
   )
