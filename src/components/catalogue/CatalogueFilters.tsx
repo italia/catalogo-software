@@ -72,16 +72,19 @@ export function CatalogueFilters({
           );
         })}
       </div>
-      <div
-        onClick={() => setExpanded(!expanded)}
-      >          {options.length > 5 && (
-        <button className="btn btn-primary w-100 mt-1" type="button">       
+      {options.length > 5 && (
+        <button
+          className="btn btn-primary w-100 mt-1"
+          type="button"
+          aria-expanded={expanded}
+          aria-label={`${title}: mostra tutte le opzioni`}
+          onClick={() => setExpanded(!expanded)}
+        >
           <svg className="icon icon-lg icon-inverse" aria-hidden="true" style={{ height: '2rem' }}>
             <use href={`/sprites.svg#${expanded ? 'it-collapse' : 'it-expand'}`} xlinkHref={`/sprites.svg#${expanded ? 'it-collapse' : 'it-expand'}`} />
           </svg>
         </button>
-      )}</div>
-
+      )}
     </div>
   );
 }

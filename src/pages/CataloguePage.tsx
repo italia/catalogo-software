@@ -7,6 +7,7 @@ import { CatalogueSort } from '../components/catalogue/CatalogueSort';
 import { CatalogueItems } from '../components/catalogue/CatalogueItems';
 import { ErrorMessage } from '../components/ErrorMessage';
 import { Spinner } from '../components/Spinner';
+import { ALL_CATALOGUE } from '../utils/constants';
 import { labels } from '../utils/i18n';
 import type { SearchFilters } from '../types';
 
@@ -30,7 +31,10 @@ export function CataloguePage() {
     filters.categories.length +
     filters.intendedAudiences.length +
     filters.developmentStatuses.length +
-    (type ? 1 : 0);
+    (type !== ALL_CATALOGUE ? 1 : 0) +
+    (filters.pnrr ? 1 : 0) +
+    (filters.pnrrTargets !== 'Tutti' ? 1 : 0) +
+    (filters.pnrrMeasures !== 'Tutte' ? 1 : 0);
 
   const handleSearch = useCallback(
     (value: string) => updateParams({ searchValue: value }),
@@ -99,16 +103,17 @@ export function CataloguePage() {
                   {total} {labels.software.results}
                 </h3>
                 <div className="col-12 col-md-2 d-lg-none">
-                  <div
+                  <button
+                    type="button"
                     className="btn btn-outline-primary"
-                    role="button"
+                    aria-expanded={mobileFiltersOpen}
                     onClick={() => setMobileFiltersOpen(!mobileFiltersOpen)}
                   >
                     <span>{labels.software.filters}</span>
                     {totalAppliedFilters > 0 && (
                       <span className="badge bg-primary ms-2">{totalAppliedFilters}</span>
                     )}
-                  </div>
+                  </button>
                 </div>
 
               </div>
