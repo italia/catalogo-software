@@ -288,7 +288,7 @@ export function DetailPage() {
           </aside>
 
           {/* ── RIGHT ──────────────────────────────────────────────────── */}
-          <main className="col-12 col-lg-9">
+          <div className="col-12 col-lg-9">
             {/* hero */}
             <div>
               <h1>
@@ -528,7 +528,7 @@ export function DetailPage() {
                 ))}
               </section>
             )}
-          </main>
+          </div>
         </div>
       </main>
     </Layout>
