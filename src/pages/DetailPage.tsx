@@ -254,13 +254,16 @@ export function DetailPage() {
                 {allScreenshots.length > 1 && (
                   <div className="di-carousel__thumbs">
                     {allScreenshots.map((src, i) => (
-                      <img
+                      <button
                         key={i}
-                        src={src}
-                        alt={`Screenshot ${i + 1}`}
+                        type="button"
                         className={`di-carousel__thumb${i === activeScreenshot ? ' di-carousel__thumb--active' : ''}`}
+                        aria-label={`Mostra screenshot ${i + 1}`}
+                        aria-pressed={i === activeScreenshot}
                         onClick={() => setActiveScreenshot(i)}
-                      />
+                      >
+                        <img src={src} alt="" />
+                      </button>
                     ))}
                   </div>
                 )}
