@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom';
 import type { CatalogueItem as CatalogueItemType } from '../../types';
 import { ImageWithPlaceholder } from '../ImageWithPlaceholder';
-import { labels, categoryLabels } from '../../utils/i18n';
+import { labels } from '../../utils/i18n';
 
 interface Props {
   item: CatalogueItemType;
 }
 
 export function CatalogueItemCard({ item }: Props) {
-  const categoryLabel = categoryLabels[item.category] ?? item.category;
+  const categoryLabel = labels.software[item.category];
 
   return (
     <div data-testid={item.id} style={{ width: '100%', height: '100%' }}>
