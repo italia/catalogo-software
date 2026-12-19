@@ -103,16 +103,17 @@ export function CataloguePage() {
                   {total} {labels.software.results}
                 </h3>
                 <div className="col-12 col-md-2 d-lg-none">
-                  <div
+                  <button
+                    type="button"
                     className="btn btn-outline-primary"
-                    role="button"
+                    aria-expanded={mobileFiltersOpen}
                     onClick={() => setMobileFiltersOpen(!mobileFiltersOpen)}
                   >
                     <span>{labels.software.filters}</span>
                     {totalAppliedFilters > 0 && (
                       <span className="badge bg-primary ms-2">{totalAppliedFilters}</span>
                     )}
-                  </div>
+                  </button>
                 </div>
 
               </div>
